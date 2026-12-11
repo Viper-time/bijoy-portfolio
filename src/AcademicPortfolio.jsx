@@ -67,12 +67,9 @@ function AcademicPortfolio() {
   const navigate = useNavigate();
 
 const handleBack = () => {
-  if (window.history.state?.idx > 0) {
-    navigate(-1);
-  } else {
-    navigate("/");
-  }
+  navigate("/");
 };
+
 // EDIT HERE: Your academic profile
   const profile = {
     name: 'Bijoy Kumar Das',
