@@ -32,8 +32,8 @@ const publications = [
     year: 2026,
     status: 'Accepted for publication',
     type: 'Conference Paper',
-    doi: '',
-    url: '',
+    doi: '10.1109/ICWITE70404.2026.11764627',
+    url: 'https://ieeexplore.ieee.org/document/11764627',
   },
   {
     id: 'rag-assistant-2025',

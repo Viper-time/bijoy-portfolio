@@ -3,7 +3,7 @@
    STEP 1: EDITORIAL HOMEPAGE
    Update profile details and research topics here.
    ===================================================== */
-
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from 'react'
 import publications from './data/publications'
 import projects from './data/projects'
@@ -11,6 +11,7 @@ import { education, experience } from './data/experience'
 import { activities, memberships } from './data/activities'
 
 import {
+  ArrowLeft,
   ArrowDownRight,
   ArrowUpRight,
   BookOpen,
@@ -62,6 +63,16 @@ function AcademicPortfolio() {
   
 // Mobile navigation menu state
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const navigate = useNavigate();
+
+const handleBack = () => {
+  if (window.history.state?.idx > 0) {
+    navigate(-1);
+  } else {
+    navigate("/");
+  }
+};
 // EDIT HERE: Your academic profile
   const profile = {
     name: 'Bijoy Kumar Das',
@@ -83,16 +94,29 @@ function AcademicPortfolio() {
     <main className="min-h-screen bg-[#F4F1E9] text-[#22251F]">
       {/* Header: update navigation as new sections are added */}
       <header className="mx-auto flex max-w-[1440px] items-center justify-between border-b border-[#22251F]/15 px-6 py-5 md:px-12">
-        <a href="#home" className="text-lg font-black tracking-tight">
-          <span className="text-[#D94A35]"></span>
-          <span className="ml-3 hidden text-xs font-normal tracking-wide text-[#77766E] sm:inline">
-            RESEARCH ATLAS
-          </span>
-        </a>
+        <div className="flex flex-col items-start gap-1">
+  <a href="#home" className="text-lg font-black tracking-tight">
+    <span className="text-[#D94A35]"></span>
+    <span className="ml-3 hidden text-xs font-normal tracking-wide text-[#77766E] sm:inline">
+      RESEARCH ATLAS
+    </span>
+  </a>
+
+  <button
+    type="button"
+    onClick={handleBack}
+    className="inline-flex items-center gap-1 text-[11px] text-[#77766E] transition-colors hover:text-[#D94A35]"
+  >
+    <ArrowLeft size={13} />
+    Back
+  </button>
+</div>
 
         
 
 {/* Mobile menu button */}
+
+
 <div className="relative sm:hidden">
   <button
     type="button"

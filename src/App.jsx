@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import LandingPage from './LandingPage'
 import AcademicPortfolio from './AcademicPortfolio'
+import BeyondAcademia from "./BeyondAcademia";
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
         />
         <Route
           path="/beyond-academia"
-          element={<div className="p-10">Beyond Academia — Coming Soon</div>}
+          element={<BeyondAcademia />}
         />
         <Route
           path="/blog"
